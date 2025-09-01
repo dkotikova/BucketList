@@ -9,6 +9,7 @@ import CoreLocation
 import Foundation
 import LocalAuthentication
 import MapKit
+import SwiftUI
 
 extension ContentView {
     @Observable
@@ -16,6 +17,7 @@ extension ContentView {
         private(set) var locations: [Location]
         var selectedPlace: Location?
         var isUnlocked = false
+        var selectedMapType = MapType.standard
         
         let savePath = URL.documentsDirectory.appending(path: "SavedPlaces")
         
@@ -25,6 +27,15 @@ extension ContentView {
                 locations = try JSONDecoder().decode([Location].self, from: data)
             } catch {
                 locations = []
+            }
+        }
+        
+        func mapStyle(for type: MapType) -> MapStyle {
+            switch type {
+            case .standard:
+                return .standard
+            case .hybrid:
+                return .hybrid
             }
         }
         

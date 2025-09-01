@@ -8,6 +8,10 @@ import MapKit
 import SwiftUI
 
 struct ContentView: View {
+    enum MapType {
+        case standard, hybrid
+    }
+    
     let startPosition = MapCameraPosition.region(
         MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 59.9343, longitude: 30.3351),
@@ -19,6 +23,7 @@ struct ContentView: View {
     
     var body: some View {
         if viewModel.isUnlocked {
+            
             MapReader { proxy in
                 Map(initialPosition: startPosition) {
                     ForEach(viewModel.locations) { location in
@@ -37,6 +42,7 @@ struct ContentView: View {
                         }
                     }
                 }
+                .mapStyle(viewModel.mapStyle(for: viewModel.selectedMapType))
                 .onTapGesture { position in
                     if let coordinate = proxy.convert(position, from: .local) {
                         viewModel.addLocation(at: coordinate)
@@ -47,7 +53,17 @@ struct ContentView: View {
                         viewModel.updateLocation(location: $0)
                     }
                 }
+                .overlay(alignment: .topTrailing) {
+                    Picker("Map Style", selection: $viewModel.selectedMapType) {
+                        Text("Standard").tag(MapType.standard)
+                        Text("Hybrid").tag(MapType.hybrid)
+                    }
+                    .pickerStyle(.segmented)
+                    .background(.ultraThinMaterial)
+                    .padding()
+                }
             }
+            
         } else {
             Button("Unlock Places", action: viewModel.authenticate)
                 .padding()
