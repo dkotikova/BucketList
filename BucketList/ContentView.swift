@@ -65,11 +65,17 @@ struct ContentView: View {
             }
             
         } else {
+            
             Button("Unlock Places", action: viewModel.authenticate)
                 .padding()
                 .background(.blue)
                 .foregroundColor(.white)
                 .clipShape(.capsule)
+                .alert(viewModel.alertTitle, isPresented: $viewModel.showingAlert) {
+                    Button("OK", role: .cancel) { }
+                } message: {
+                    Text(viewModel.alertMessage)
+                }
         }
     }
 }

@@ -19,6 +19,10 @@ extension ContentView {
         var isUnlocked = false
         var selectedMapType = MapType.standard
         
+        var showingAlert = false
+        var alertTitle = ""
+        var alertMessage = ""
+        
         let savePath = URL.documentsDirectory.appending(path: "SavedPlaces")
         
         init() {
@@ -73,12 +77,12 @@ extension ContentView {
                 context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { success, authenticationError in
                     if success {
                         self.isUnlocked = true
-                    } else {
-//                        error
                     }
                 }
             } else {
-//                    no biometrics
+                alertTitle = "Biometrics Unavailable"
+                alertMessage = "Your device does not support biometric authentication."
+                showingAlert = true
             }
         }
     }
